@@ -321,7 +321,7 @@ font-size: 12px;
 </button>
 <nav class="nav" id="siteNav">
 <a id="nav-about" class="active" onclick="switchPage('about')">ABOUT</a>
-<a id="nav-activities" onclick="switchPage('activities')">ACTIVITIES</a>
+<a id="nav-values" onclick="switchPage('values')">VALUES</a>
 <a id="nav-contact" onclick="switchPage('contact')">CONTACT</a>
 </nav>
 </header>
@@ -337,7 +337,7 @@ PAGE 1: ABOUT (初期表示)
 <p class="eyebrow"><span class="eyebrow-line"></span> A PLACE TO THINK ABOUT SCHOOL <span class="eyebrow-line"></span></p>
 <h1>common</h1>
 <p class="hero-lead"><span class="ln">学校に関わる一人ひとりが、</span><span class="ln">安心して話し、考え、つながる。commonは、よりよい学校を一緒につくるための自由でゆるやかなプラットフォームです。</span></p>
-<button class="button button-dark" onclick="switchPage('activities')">活動について知る <span>↗</span></button>
+<button class="button button-dark" onclick="switchPage('values')">大切にしていること <span>↗</span></button>
 </div>
 <div class="hero-art">
 <div class="art-circle circle-main">
@@ -358,13 +358,52 @@ PAGE 1: ABOUT (初期表示)
 </div>
 </section>
 
-<!-- OUR VALUES -->
+<!-- ACTIVITIES（旧：OUR VALUESの位置） -->
 <section class="values">
+<div class="section-wrap activities">
+<div class="section-kicker">02 — ACTIVITIES</div>
+<h2>活動内容</h2>
+<p style="color: var(--muted); margin-bottom: 30px;">話すことから始めてみる。気づきを共有し、次の一歩につなげる。</p>
+
+<div class="activity-list">
+<article class="activity-item">
+<span class="activity-number">01</span>
+<div>
+<h3>情報交換・対話</h3>
+<p>学校や学級で感じている課題、日々の困りごと、気になるトピックについて、もち寄って話し合います。</p>
+<span class="activity-tag">SHARE IDEAS</span>
+</div>
+</article>
+<article class="activity-item">
+<span class="activity-number">02</span>
+<div>
+<h3>学び・学習</h3>
+<p>誰もが気持ちよく過ごせる学校づくりや、そのための仕組みについて、一緒に学び考えます。</p>
+<span class="activity-tag">LEARN TOGETHER</span>
+</div>
+</article>
+<article class="activity-item">
+<span class="activity-number">03</span>
+<div>
+<h3>関係機関への働きかけ</h3>
+<p>話し合いから見えてきた課題を整理し、必要に応じて関係機関へ働きかけます。</p>
+<span class="activity-tag">TAKE ACTION</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+</div>
+
+<!-- ==========================================
+PAGE 2: VALUES (旧：ACTIVITIESの位置)
+========================================== -->
+<div id="page-values" class="page-tab">
+<section class="values" style="border-top: 0;">
 <div class="section-wrap">
 <div class="section-kicker">02 — OUR VALUES</div>
 <div class="values-heading">
 <h2><span class="nb">小さな対話から</span><span class="nb">学校を変える。</span></h2>
-
 </div>
 <div class="value-grid">
 <article class="value-card">
@@ -414,49 +453,6 @@ PAGE 1: ABOUT (初期表示)
 </div>
 
 <!-- ==========================================
-PAGE 2: ACTIVITIES (活動内容)
-========================================== -->
-<div id="page-activities" class="page-tab">
-<section class="section-wrap" style="padding-bottom: 28px;">
-<div class="section-kicker">02 — ACTIVITIES</div>
-<h2>活動内容</h2>
-<p style="color: var(--muted); margin-bottom: 30px;">話すことから始めてみる。気づきを共有し、次の一歩につなげる。</p>
-
-<div class="activity-list">
-<article class="activity-item">
-<span class="activity-number">01</span>
-<div>
-<h3>情報交換・対話</h3>
-<p>学校や学級で感じている課題、日々の困りごと、気になるトピックについて、もち寄って話し合います。</p>
-<span class="activity-tag">SHARE IDEAS</span>
-</div>
-</article>
-<article class="activity-item">
-<span class="activity-number">02</span>
-<div>
-<h3>学び・学習</h3>
-<p>誰もが気持ちよく過ごせる学校づくりや、そのための仕組みについて、一緒に学び考えます。</p>
-<span class="activity-tag">LEARN TOGETHER</span>
-</div>
-</article>
-<article class="activity-item">
-<span class="activity-number">03</span>
-<div>
-<h3>関係機関への働きかけ</h3>
-<p>話し合いから見えてきた課題を整理し、必要に応じて関係機関へ働きかけます。</p>
-<span class="activity-tag">TAKE ACTION</span>
-</div>
-</article>
-</div>
-
-<div style="margin-top: 28px; padding: 16px 24px 8px; background: var(--light-gray); border: 1px solid var(--line);">
-<h3 style="margin-top:0; margin-bottom:0; font-size: 18px;">気軽に話せる場から。</h3>
-
-</div>
-</section>
-</div>
-
-<!-- ==========================================
 PAGE 3: CONTACT (お問い合わせ)
 ========================================== -->
 <div id="page-contact" class="page-tab">
@@ -488,7 +484,7 @@ PAGE 3: CONTACT (お問い合わせ)
 </div>
 <div class="footer-links">
 <a onclick="switchPage('about')">ABOUT</a>
-<a onclick="switchPage('activities')">ACTIVITIES</a>
+<a onclick="switchPage('values')">VALUES</a>
 <a onclick="switchPage('contact')">CONTACT</a>
 </div>
 <p style="font-size: 11px; color: var(--muted); width: 100%; margin-top: 10px;">© <span id="year"></span> common. All rights reserved.</p>
