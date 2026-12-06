@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="description" content="edgeは、学校に関わる人たちが課題や困りごとを共有し、誰もが居心地よく過ごせる学校を考える自由でゆるやかなプラットフォームです。">
-<title>edge — 新しい学校をつくる</title>
+<meta name="description" content="commonは、学校に関わる人たちが課題や困りごとを共有し、誰もが居心地よく過ごせる学校を考える自由でゆるやかなプラットフォームです。">
+<title>common — 新しい学校をつくる</title>
 
 <!-- フォント読み込み -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 
 <style>
 /* ==========================================
-白を基調としたクリーン＆モダンデザイン (edge)
+白を基調としたクリーン＆モダンデザイン (common)
 ========================================== */
 :root {
 --ink: #111111;
@@ -313,8 +313,8 @@ font-size: 12px;
 <!-- ヘッダー -->
 <header class="site-header">
 <div class="brand" onclick="switchPage('about')">
-<span class="brand-mark">e.</span>
-<span>edge</span>
+<span class="brand-mark">c.</span>
+<span>common</span>
 </div>
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">
 <span></span><span></span><span></span>
@@ -335,8 +335,8 @@ PAGE 1: ABOUT (初期表示)
 <section class="hero">
 <div class="hero-copy">
 <p class="eyebrow"><span class="eyebrow-line"></span> A PLACE TO THINK ABOUT SCHOOL <span class="eyebrow-line"></span></p>
-<h1>edge</h1>
-<p class="hero-lead"><span class="ln">学校に関わる一人ひとりが、</span><span class="ln">安心して話し、考え、つながる。edgeは、よりよい学校を一緒につくるための自由でゆるやかなプラットフォームです。</span></p>
+<h1>common</h1>
+<p class="hero-lead"><span class="ln">学校に関わる一人ひとりが、</span><span class="ln">安心して話し、考え、つながる。commonは、よりよい学校を一緒につくるための自由でゆるやかなプラットフォームです。</span></p>
 <button class="button button-dark" onclick="switchPage('activities')">活動について知る <span>↗</span></button>
 </div>
 <div class="hero-art">
@@ -353,7 +353,7 @@ PAGE 1: ABOUT (初期表示)
 <h2><span class="nb">課題を共有し</span><span class="nb">新しい学校をつくる。</span></h2>
 <div>
 <p>学校には、さまざまな課題があります。</p>
-<p>edgeは、課題や日々の小さな違和感を持ち寄り、互いの考えを共有することで考えを深め、新しい行動へつなげます。</p>
+<p>commonは、課題や日々の小さな違和感を持ち寄り、互いの考えを共有することで考えを深め、新しい行動へつなげます。</p>
 </div>
 </div>
 </section>
@@ -417,7 +417,7 @@ PAGE 1: ABOUT (初期表示)
 PAGE 2: ACTIVITIES (活動内容)
 ========================================== -->
 <div id="page-activities" class="page-tab">
-<section class="section-wrap">
+<section class="section-wrap" style="padding-bottom: 28px;">
 <div class="section-kicker">02 — ACTIVITIES</div>
 <h2>活動内容</h2>
 <p style="color: var(--muted); margin-bottom: 30px;">話すことから始めてみる。気づきを共有し、次の一歩につなげる。</p>
@@ -449,8 +449,8 @@ PAGE 2: ACTIVITIES (活動内容)
 </article>
 </div>
 
-<div style="margin-top: 40px; padding: 24px; background: var(--light-gray); border: 1px solid var(--line);">
-<h3 style="margin-top:0; font-size: 18px;">気軽に話せる場から。</h3>
+<div style="margin-top: 28px; padding: 16px 24px 8px; background: var(--light-gray); border: 1px solid var(--line);">
+<h3 style="margin-top:0; margin-bottom:0; font-size: 18px;">気軽に話せる場から。</h3>
 
 </div>
 </section>
@@ -465,7 +465,7 @@ PAGE 3: CONTACT (お問い合わせ)
 <div class="contact-area">
 <div class="contact-note">
 <h2>お問い合わせ</h2>
-<p>edgeの活動に関心をお寄せいただき、ありがとうございます。<br>参加のご連絡、その他ご質問など、お気軽にご連絡ください。</p>
+<p>commonの活動に関心をお寄せいただき、ありがとうございます。<br>参加のご連絡、その他ご質問など、お気軽にご連絡ください。</p>
 </div>
 <!-- Formspreeを利用した直接送信フォーム -->
 <form class="contact-form" id="contactForm" action="https://formspree.io/f/xzeeklvl" method="POST">
@@ -483,15 +483,15 @@ PAGE 3: CONTACT (お問い合わせ)
 <!-- フッター -->
 <footer class="site-footer">
 <div class="brand" onclick="switchPage('about')">
-<span class="brand-mark">e.</span>
-<span>edge</span>
+<span class="brand-mark">c.</span>
+<span>common</span>
 </div>
 <div class="footer-links">
 <a onclick="switchPage('about')">ABOUT</a>
 <a onclick="switchPage('activities')">ACTIVITIES</a>
 <a onclick="switchPage('contact')">CONTACT</a>
 </div>
-<p style="font-size: 11px; color: var(--muted); width: 100%; margin-top: 10px;">© <span id="year"></span> edge. All rights reserved.</p>
+<p style="font-size: 11px; color: var(--muted); width: 100%; margin-top: 10px;">© <span id="year"></span> common. All rights reserved.</p>
 </footer>
 
 <script>
