@@ -6,6 +6,13 @@
 <meta name="description" content="commonは、学校に関わる人たちが課題や困りごとを共有し、誰もが居心地よく過ごせる学校を考える自由でゆるやかなプラットフォームです。">
 <title>common — 新しい学校をつくる</title>
 
+<!-- LINE・SNS共有時の表示（OGP）：画像なし・このファイルだけで完結 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="common">
+<meta property="og:title" content="common — 新しい学校をつくる">
+<meta property="og:description" content="学校に関わる一人ひとりが、安心して話し、考え、つながる。commonは、よりよい学校を一緒につくるための自由でゆるやかなプラットフォームです。">
+<meta name="twitter:card" content="summary">
+
 <!-- フォント読み込み -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -535,37 +542,34 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Formspreeを使った非同期送信処理
-const form = document.getElementById("contactForm");
-const status = document.getElementById("formStatus");
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
 
-form.addEventListener("submit", async function(event) {
-event.preventDefault();
-const data = new FormData(event.target);
+contactForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  formStatus.textContent = "送信中...";
 
-status.textContent = "送信中...";
+  try {
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      body: new FormData(contactForm),
+      headers: { "Accept": "application/json" }
+    });
 
-fetch(event.target.action, {
-method: form.method,
-body: data,
-headers: {
-'Accept': 'application/json'
-}
-}).then(response => {
-if (response.ok) {
-status.textContent = "メッセージを受け付けました。ありがとうございます！";
-form.reset();
-} else {
-response.json().then(data => {
-if (Object.hasOwn(data, 'errors')) {
-status.textContent = data["errors"].map(error => error["message"]).join(", ");
-} else {
-status.textContent = "送信に失敗しました。Formspreeの設定URLをご確認ください。";
-}
-})
-}
-}).catch(error => {
-status.textContent = "送信中にエラーが発生しました。";
-});
+    let result = {};
+    try { result = await response.json(); } catch (e) {}
+
+    if (response.ok) {
+      formStatus.textContent = "メッセージを受け付けました。ありがとうございます！";
+      contactForm.reset();
+    } else if (result.errors && result.errors.length) {
+      formStatus.textContent = "送信できませんでした：" + result.errors.map(e => e.message).join(", ");
+    } else {
+      formStatus.textContent = "送信できませんでした（エラー " + response.status + "）。フォームの設定をご確認ください。";
+    }
+  } catch (error) {
+    formStatus.textContent = "通信エラーが発生しました。時間をおいてもう一度お試しください。";
+  }
 });
 </script>
 </body>
