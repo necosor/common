@@ -308,14 +308,14 @@ padding: 2px 1px;
 
 /* 小さな違和感おみくじ */
 .omikuji { background: #ffffff; border-top: 1px solid var(--line); }
-.omikuji-inner { max-width: 560px; margin: 0 auto; padding: 38px 5% 44px; text-align: center; }
-.omikuji-mark { width: 34px; height: 34px; margin: 0 auto 12px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
-.omikuji-mark svg { width: 34px; height: 34px; display: block; }
-.omikuji h2 { font-size: 22px; line-height: 1.5; margin: 8px 0 6px; font-weight: 600; }
-.omikuji-lead { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0 auto 18px; }
-.omikuji-paper { min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); background: var(--light-gray); }
+.omikuji-inner { max-width: 500px; margin: 0 auto; padding: 30px 5% 36px; text-align: center; }
+.omikuji-mark { width: 28px; height: 28px; margin: 0 auto 9px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+.omikuji-mark svg { width: 28px; height: 28px; display: block; }
+.omikuji h2 { font-size: 17px; line-height: 1.5; margin: 6px 0 5px; font-weight: 600; }
+.omikuji-lead { color: var(--muted); font-size: 12.5px; line-height: 1.75; margin: 0 auto 15px; }
+.omikuji-paper { min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 15px 18px; border: 1px solid var(--line); background: var(--light-gray); }
 .omikuji-paper-label { font: 600 9px "DM Sans", sans-serif; letter-spacing: .18em; color: var(--muted); }
-.omikuji-message { font-size: 17px; font-weight: 600; line-height: 1.75; margin: 0; transition: opacity .35s ease, transform .35s ease; }
+.omikuji-message { font-size: 14.5px; font-weight: 600; line-height: 1.7; margin: 0; transition: opacity .35s ease, transform .35s ease; }
 .omikuji-message.changing { opacity: 0; transform: translateY(4px); }
 .omikuji-button { min-width: 220px; margin-top: 16px; padding: 11px 20px; border: 1px solid var(--ink); border-radius: 8px; background: #ffffff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
 .omikuji-button:hover { background: var(--ink); color: #ffffff; }
@@ -526,9 +526,9 @@ PAGE 2: VALUES (旧：ACTIVITIESの位置)
 <section class="omikuji" aria-labelledby="omikujiTitle">
 <div class="omikuji-inner">
 <div class="omikuji-mark" aria-hidden="true"><svg viewBox="0 0 58 58" focusable="false"><path d="M39.5 19.2 A14.5 14.5 0 1 0 39.5 38.8" fill="none" stroke="#ffffff" stroke-width="7"/></svg></div>
-<div class="section-kicker">A SMALL QUESTION FOR YOU</div>
+<div class="section-kicker">A SMALL QUESTION</div>
 <h2 id="omikujiTitle">今日の小さな違和感</h2>
-<p class="omikuji-lead">占いではありません。学校のことを、少しだけ考えるきっかけです。</p>
+<p class="omikuji-lead">占いではありません。少しだけ考えるきっかけです。</p>
 <div class="omikuji-paper" aria-live="polite">
 <div class="omikuji-paper-label">COMMON OMIKUJI</div>
 <p class="omikuji-message" id="omikujiMessage">ボタンを押すと、言葉がひとつ出ます。</p>
