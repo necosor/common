@@ -181,6 +181,16 @@ transition: all .2s;
   #headerBrandMark { transform: none !important; }
 }
 
+
+/* 01 ABOUT US: 02 ACTIVITIESに余白をそろえる */
+.intro .intro-content { margin-top: 0; }
+.intro h2, .activities h2 { margin: 14px 0 18px; }
+.intro-content > div > p { margin: 0 0 12px; line-height: 1.75; }
+.intro-content > div > p:last-child { margin-bottom: 0; }
+@media (max-width: 768px) {
+  .intro-content { gap: 18px; }
+}
+
 /* ページの表示切り替え設定 */
 main { flex: 1; width: 100%; }
 .page-tab { display: none; width: 100%; }
