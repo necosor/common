@@ -596,7 +596,7 @@ PAGE 2: VALUES (旧：ACTIVITIESの位置)
 <h2 id="omikujiTitle">今日の小さな気持ち</h2>
 <p class="omikuji-lead">占いではありません。少しだけ考えるきっかけです。</p>
 <div class="omikuji-paper" aria-live="polite">
-<p class="omikuji-message" id="omikujiMessage">答えを出さずに帰っても大丈夫です。</p>
+<p class="omikuji-message" id="omikujiMessage">誰のための仕事、何のための仕事と思うことはありませんか。</p>
 </div>
 <button class="omikuji-button" id="omikujiButton" type="button">ひとつ引いてみる</button>
 <p class="omikuji-note">ボタンを押すと言葉が出ます。</p>
@@ -766,26 +766,42 @@ contactForm.addEventListener("submit", async function(event) {
 const omikujiMessages = [
   '会議で、言いかけたまま終わったことはありませんか。',
   '「昔からそうだから」で止まっていることはありませんか。',
-  '誰かの小さな工夫に、助けられたことはありませんか。',
+  '誰かの小さな言葉や工夫に、助けられたことはありませんか。',
   '答えを出さずに帰っても大丈夫です。',
   '本当は、もう少しゆっくり話したかったことはありませんか。',
   '誰かの一言に傷ついたことはありませんか。',
   '忙しさの中で、置き忘れていることはありませんか。',
-  '「仕方ない」と言いながら、少し引っかかっていることはありませんか。',
+  '「仕方ない」と言いながら、諦めていることはありませんか。',
   '誰かと話したら、軽くなりそうなことはありませんか。',
   '学校の中で、もっと自由でいいと思うことはありませんか。',
   '言えなかった「ありがとう」はありませんか。',
-  'あなたの違和感は、学校をよくする入口かもしれません。'
+  'あなたの違和感は、学校をよくする入口かもしれません。',
+  '誰のための仕事、何のための仕事と思うことはありませんか。'
 ];
-let omikujiIndex = -1;
 const omikujiMessage = document.getElementById('omikujiMessage');
 const omikujiButton = document.getElementById('omikujiButton');
-omikujiButton.addEventListener('click', function() {
-  let next = Math.floor(Math.random() * omikujiMessages.length);
-  while (next === omikujiIndex) {
-    next = Math.floor(Math.random() * omikujiMessages.length);
+let omikujiQueue = [];
+let omikujiIndex = -1;
+function refillOmikujiQueue() {
+  omikujiQueue = omikujiMessages.map(function(_, i) { return i; });
+  for (let i = omikujiQueue.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = omikujiQueue[i];
+    omikujiQueue[i] = omikujiQueue[j];
+    omikujiQueue[j] = tmp;
   }
-  omikujiIndex = next;
+  if (omikujiQueue[omikujiQueue.length - 1] === omikujiIndex) {
+    const tmp = omikujiQueue[0];
+    omikujiQueue[0] = omikujiQueue[omikujiQueue.length - 1];
+    omikujiQueue[omikujiQueue.length - 1] = tmp;
+  }
+}
+refillOmikujiQueue();
+omikujiIndex = omikujiQueue.pop();
+omikujiMessage.textContent = omikujiMessages[omikujiIndex];
+omikujiButton.addEventListener('click', function() {
+  if (omikujiQueue.length === 0) refillOmikujiQueue();
+  omikujiIndex = omikujiQueue.pop();
   omikujiMessage.classList.add('changing');
   setTimeout(function() {
     omikujiMessage.textContent = omikujiMessages[omikujiIndex];
