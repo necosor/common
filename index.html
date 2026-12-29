@@ -143,6 +143,37 @@ transition: all .2s;
 .button-dark:hover { background: #333; }
 .hero .button { justify-content: center; gap: 8px; border-radius: 8px; }
 
+
+.hero .button.values-question {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-width: 154px;
+  padding: 7px 26px;
+  line-height: 1.12;
+  text-align: center;
+}
+.values-question .values-line,
+.values-question .question-line {
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: .01em;
+}
+.values-question .plus-line {
+  font-size: 12px;
+  line-height: 1.05;
+  opacity: .72;
+}
+.values-question .button-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  line-height: 1;
+}
+
 /* ページの表示切り替え設定 */
 main { flex: 1; width: 100%; }
 .page-tab { display: none; width: 100%; }
@@ -223,11 +254,11 @@ font-weight: 600;
 /* Values */
 .values { background: var(--light-gray); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); width: 100%; }
 .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
-.value-card { padding: 24px; background: white; border: 1px solid var(--line); }
+.value-card { padding: 16px 18px 18px; background: white; border: 1px solid var(--line); }
 .value-no { font: 11px "DM Sans"; color: var(--muted); }
-.value-head { display: flex; align-items: center; gap: 14px; margin: 12px 0 10px; }
-.value-icon { flex: none; width: 36px; height: 36px; color: var(--ink); }
-.value-icon svg { display: block; width: 36px; height: 36px; }
+.value-head { display: flex; align-items: center; gap: 12px; margin: 6px 0 8px; }
+.value-icon { flex: none; width: 32px; height: 32px; color: var(--ink); }
+.value-icon svg { display: block; width: 32px; height: 32px; }
 .value-card h3 { font-size: 18px; font-weight: 600; margin: 0; }
 .value-card p { color: var(--muted); font-size: 13px; margin: 0; }
 
@@ -410,7 +441,12 @@ PAGE 1: ABOUT (初期表示)
 <p class="eyebrow"><span class="eyebrow-line"></span> A PLACE TO THINK ABOUT SCHOOL <span class="eyebrow-line"></span></p>
 <h1>common</h1>
 <p class="hero-lead"><span class="ln">伝え合い、学び、考えを深める。</span><span class="ln">commonは、これからの学校を一緒につくるための自由でゆるやかなプラットフォームです。</span></p>
-<button class="button button-dark" onclick="switchPage('values')">our value <span>↗</span></button>
+<button class="button button-dark values-question" onclick="switchPage('values')" aria-label="our values and small feeling">
+<span class="values-line">our values</span>
+<span class="plus-line" aria-hidden="true">+</span>
+<span class="question-line">small feeling</span>
+<span class="button-arrow" aria-hidden="true">↗</span>
+</button>
 </div>
 <div class="hero-art">
 <div class="art-circle circle-main">
