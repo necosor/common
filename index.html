@@ -443,6 +443,7 @@ font-size: 12px;
 .activity-item { grid-template-columns: 35px 1fr; }
 .site-footer { flex-direction: column; align-items: flex-start; }
 }
+.hero-n{display:inline-block;position:relative;z-index:2;transform-origin:50% 55%;will-change:transform}
 </style>
 </head>
 <body>
@@ -682,18 +683,19 @@ function rollHeaderLogo() {
   if (!mark || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (logoRollAnimation) logoRollAnimation.cancel();
   const rect = mark.getBoundingClientRect();
-  const startX = Math.max(0, window.innerWidth - rect.right - 8);
-  const startY = 42;
+  const startX = Math.max(0, window.innerWidth - rect.left + 24);
+  const startY = Math.max(42, window.innerHeight / 2 - rect.bottom);
   const radius = rect.width / 2;
   const turns = Math.max(1, Math.round(startX / (2 * Math.PI * radius)));
   const rotation = turns * 360;
-  const duration = Math.min(2400, Math.max(1700, startX * 5.2));
+  const duration = Math.min(2354, Math.max(1668, startX * 5.1));
   logoRollAnimation = mark.animate([
     { transform: `translate(${startX}px, ${startY}px) rotate(0deg)` },
     { transform: 'translate(0, 0) rotate(-' + rotation + 'deg)' }
   ], {
     duration: duration,
-    easing: 'cubic-bezier(.22,.61,.21,1)',
+    delay: 700,
+    easing: 'linear',
     fill: 'both'
   });
 }
@@ -714,7 +716,7 @@ const activeNav = document.getElementById('nav-' + pageName);
 if (activeNav) activeNav.classList.add('active');
 
 closeMenu();
-window.scrollTo({ top: 0, behavior: 'smooth' });
+window.scrollTo(0, 0);
 }
 
 // 年の自動取得
@@ -765,7 +767,7 @@ contactForm.addEventListener("submit", async function(event) {
 // 小さな違和感おみくじ
 const omikujiMessages = [
   '会議で、言いかけたまま終わったことはありませんか。',
-  '「昔からそうだから」で止まっていることはありませんか。',
+  '「昔からそうだったから」というだけで、続けていることはありませんか。',
   '誰かの小さな言葉や工夫に、助けられたことはありませんか。',
   '答えを出さずに帰っても大丈夫です。',
   '本当は、もう少しゆっくり話したかったことはありませんか。',
