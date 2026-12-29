@@ -263,6 +263,47 @@ background: white;
 border-color: var(--ink);
 }
 
+.form-success {
+text-align: center;
+padding: 52px 24px 44px;
+border: 1px solid var(--line);
+background: white;
+animation: formSuccessIn .35s ease both;
+}
+.form-success[hidden], .contact-form[hidden] { display: none; }
+@keyframes formSuccessIn {
+from { opacity: 0; transform: translateY(8px) scale(.98); }
+to { opacity: 1; transform: none; }
+}
+.form-success-icon {
+width: 76px;
+height: 76px;
+margin: 0 auto 22px;
+border-radius: 50%;
+background: var(--ink);
+display: grid;
+place-items: center;
+}
+.form-success-icon svg { display: block; width: 40px; height: 40px; }
+.form-success-title {
+font-size: clamp(23px, 5vw, 30px);
+font-weight: 700;
+line-height: 1.5;
+margin: 0 0 8px;
+}
+.form-success-text { color: var(--muted); margin: 0 0 26px; }
+.form-again {
+background: none;
+border: 0;
+border-bottom: 1px solid #bbbbbb;
+color: var(--muted);
+cursor: pointer;
+font: inherit;
+font-size: 14px;
+padding: 2px 1px;
+}
+.form-again:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
 /* Footer */
 .site-footer {
 background: white;
@@ -482,6 +523,12 @@ PAGE 3: CONTACT (お問い合わせ)
 <button class="button button-dark" type="submit">送信する <span>↗</span></button>
 <p id="formStatus" style="font-size: 12px; color: var(--muted); margin-top: 8px;"></p>
 </form>
+<div class="form-success" id="formSuccess" hidden tabindex="-1" role="status" aria-live="polite">
+<div class="form-success-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,21 17,29 31,12"/></svg></div>
+<p class="form-success-title">メッセージを受け付けました</p>
+<p class="form-success-text">ありがとうございます！</p>
+<button class="form-again" id="formAgain" type="button">もう一度送る</button>
+</div>
 </div>
 </section>
 </div>
@@ -548,6 +595,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
 // Formspreeを使った非同期送信処理
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
+const formSuccess = document.getElementById("formSuccess");
+const formAgain = document.getElementById("formAgain");
+formAgain.addEventListener("click", function() {
+  formSuccess.hidden = true;
+  contactForm.hidden = false;
+  formStatus.textContent = "";
+});
 
 contactForm.addEventListener("submit", async function(event) {
   event.preventDefault();
@@ -564,8 +618,12 @@ contactForm.addEventListener("submit", async function(event) {
     try { result = await response.json(); } catch (e) {}
 
     if (response.ok) {
-      formStatus.textContent = "メッセージを受け付けました。ありがとうございます！";
       contactForm.reset();
+      formStatus.textContent = "";
+      contactForm.hidden = true;
+      formSuccess.hidden = false;
+      formSuccess.focus({ preventScroll: true });
+      formSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
     } else if (result.errors && result.errors.length) {
       formStatus.textContent = "送信できませんでした：" + result.errors.map(e => e.message).join(", ");
     } else {
