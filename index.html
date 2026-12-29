@@ -265,7 +265,7 @@ border-color: var(--ink);
 
 .form-success {
 text-align: center;
-padding: 52px 24px 44px;
+padding: 24px 20px 20px;
 border: 1px solid var(--line);
 background: white;
 animation: formSuccessIn .35s ease both;
@@ -276,22 +276,22 @@ from { opacity: 0; transform: translateY(8px) scale(.98); }
 to { opacity: 1; transform: none; }
 }
 .form-success-icon {
-width: 76px;
-height: 76px;
-margin: 0 auto 22px;
+width: 48px;
+height: 48px;
+margin: 0 auto 14px;
 border-radius: 50%;
 background: var(--ink);
 display: grid;
 place-items: center;
 }
-.form-success-icon svg { display: block; width: 40px; height: 40px; }
+.form-success-icon svg { display: block; width: 26px; height: 26px; }
 .form-success-title {
-font-size: clamp(23px, 5vw, 30px);
+font-size: clamp(20px, 4.5vw, 23px);
 font-weight: 700;
 line-height: 1.5;
-margin: 0 0 8px;
+margin: 0 0 4px;
 }
-.form-success-text { color: var(--muted); margin: 0 0 26px; }
+.form-success-text { color: var(--ink); font-size: 17px; font-weight: 700; margin: 0 0 16px; }
 .form-again {
 background: none;
 border: 0;
@@ -526,7 +526,7 @@ PAGE 3: CONTACT (お問い合わせ)
 <div class="form-success" id="formSuccess" hidden tabindex="-1" role="status" aria-live="polite">
 <div class="form-success-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,21 17,29 31,12"/></svg></div>
 <p class="form-success-title">メッセージを受け付けました</p>
-<p class="form-success-text">ありがとうございます！</p>
+<p class="form-success-text">ありがとうございました！</p>
 <button class="form-again" id="formAgain" type="button">もう一度送る</button>
 </div>
 </div>
