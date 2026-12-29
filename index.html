@@ -83,7 +83,11 @@ height: 30px;
 background: var(--ink);
 color: white;
 border-radius: 50%;
-font: 700 16px Georgia;
+}
+.brand-mark svg {
+display: block;
+width: 30px;
+height: 30px;
 }
 .nav {
 display: flex;
@@ -320,7 +324,7 @@ font-size: 12px;
 <!-- ヘッダー -->
 <header class="site-header">
 <div class="brand" onclick="switchPage('about')">
-<span class="brand-mark">c.</span>
+<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M21.9 10.6 A8 8 0 1 0 21.9 21.4" fill="none" stroke="#ffffff" stroke-width="4.6"/></svg></span>
 <span>common</span>
 </div>
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">
@@ -486,7 +490,7 @@ PAGE 3: CONTACT (お問い合わせ)
 <!-- フッター -->
 <footer class="site-footer">
 <div class="brand" onclick="switchPage('about')">
-<span class="brand-mark">c.</span>
+<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M21.9 10.6 A8 8 0 1 0 21.9 21.4" fill="none" stroke="#ffffff" stroke-width="4.6"/></svg></span>
 <span>common</span>
 </div>
 <div class="footer-links">
