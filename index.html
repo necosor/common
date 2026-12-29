@@ -305,6 +305,26 @@ padding: 2px 1px;
 }
 .form-again:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
+
+/* 小さな違和感おみくじ */
+.omikuji { background: #ffffff; border-top: 1px solid var(--line); }
+.omikuji-inner { max-width: 560px; margin: 0 auto; padding: 38px 5% 44px; text-align: center; }
+.omikuji-mark { width: 34px; height: 34px; margin: 0 auto 12px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+.omikuji-mark svg { width: 34px; height: 34px; display: block; }
+.omikuji h2 { font-size: 22px; line-height: 1.5; margin: 8px 0 6px; font-weight: 600; }
+.omikuji-lead { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0 auto 18px; }
+.omikuji-paper { min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); background: var(--light-gray); }
+.omikuji-paper-label { font: 600 9px "DM Sans", sans-serif; letter-spacing: .18em; color: var(--muted); }
+.omikuji-message { font-size: 17px; font-weight: 600; line-height: 1.75; margin: 0; transition: opacity .35s ease, transform .35s ease; }
+.omikuji-message.changing { opacity: 0; transform: translateY(4px); }
+.omikuji-button { min-width: 220px; margin-top: 16px; padding: 11px 20px; border: 1px solid var(--ink); border-radius: 8px; background: #ffffff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+.omikuji-button:hover { background: var(--ink); color: #ffffff; }
+.omikuji-button:active { transform: translateY(1px); }
+.omikuji-after { margin-top: 20px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+.omikuji-after strong { color: var(--ink); }
+.omikuji-contact { display: inline-block; margin-top: 6px; padding-bottom: 1px; border-bottom: 1px solid #bbbbbb; color: var(--ink); font-weight: 600; cursor: pointer; }
+.omikuji-contact:hover { border-bottom-color: var(--ink); }
+
 /* Footer */
 .site-footer {
 background: white;
@@ -503,6 +523,20 @@ PAGE 2: VALUES (旧：ACTIVITIESの位置)
 </div>
 </div>
 </section>
+<section class="omikuji" aria-labelledby="omikujiTitle">
+<div class="omikuji-inner">
+<div class="omikuji-mark" aria-hidden="true"><svg viewBox="0 0 58 58" focusable="false"><path d="M39.5 19.2 A14.5 14.5 0 1 0 39.5 38.8" fill="none" stroke="#ffffff" stroke-width="7"/></svg></div>
+<div class="section-kicker">A SMALL QUESTION FOR YOU</div>
+<h2 id="omikujiTitle">今日の小さな違和感</h2>
+<p class="omikuji-lead">占いではありません。学校のことを、少しだけ考えるきっかけです。</p>
+<div class="omikuji-paper" aria-live="polite">
+<div class="omikuji-paper-label">COMMON OMIKUJI</div>
+<p class="omikuji-message" id="omikujiMessage">ボタンを押すと、言葉がひとつ出ます。</p>
+</div>
+<button class="omikuji-button" id="omikujiButton" type="button">ひとつ引いてみる</button>
+<p class="omikuji-after">思い当たることがあれば、話しに来てください。<br><strong>聞くだけでも大丈夫です。</strong><br><a class="omikuji-contact" onclick="switchPage('contact')">お問い合わせはこちら →</a></p>
+</div>
+</section>
 </div>
 
 <!-- ==========================================
@@ -633,6 +667,38 @@ contactForm.addEventListener("submit", async function(event) {
   } catch (error) {
     formStatus.textContent = "通信エラーが発生しました。時間をおいてもう一度お試しください。";
   }
+});
+
+// 小さな違和感おみくじ
+const omikujiMessages = [
+  '会議で、言いかけたまま終わったことはありませんか。',
+  '「昔からそうだから」で止まっていることはありませんか。',
+  '誰かの小さな工夫に、助けられたことはありませんか。',
+  '今日は、答えを出さずに帰っても大丈夫です。',
+  '本当は、もう少しゆっくり話したかったことはありませんか。',
+  '子どもの一言に、はっとしたことはありませんか。',
+  '忙しさの中で、置き忘れていることはありませんか。',
+  '「仕方ない」と言いながら、少し引っかかっていることはありませんか。',
+  '誰かと話したら、軽くなりそうなことはありませんか。',
+  '学校の中で、もっと自由でいいと思うことはありませんか。',
+  '今日、誰かに「ありがとう」と言えましたか。',
+  'あなたの違和感は、学校をよくする入口かもしれません。'
+];
+let omikujiIndex = -1;
+const omikujiMessage = document.getElementById('omikujiMessage');
+const omikujiButton = document.getElementById('omikujiButton');
+omikujiButton.addEventListener('click', function() {
+  let next = Math.floor(Math.random() * omikujiMessages.length);
+  while (next === omikujiIndex) {
+    next = Math.floor(Math.random() * omikujiMessages.length);
+  }
+  omikujiIndex = next;
+  omikujiMessage.classList.add('changing');
+  setTimeout(function() {
+    omikujiMessage.textContent = omikujiMessages[omikujiIndex];
+    omikujiButton.textContent = 'もうひとつ引いてみる';
+    omikujiMessage.classList.remove('changing');
+  }, 220);
 });
 </script>
 </body>
