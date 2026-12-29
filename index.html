@@ -149,9 +149,9 @@ transition: all .2s;
   flex-direction: column;
   justify-content: center;
   gap: 0;
-  min-width: 154px;
-  padding: 7px 26px;
-  line-height: 1.12;
+  min-width: 0;
+  padding: 9px 32px 9px 18px;
+  line-height: 1.2;
   text-align: center;
 }
 .values-question .values-line,
@@ -174,6 +174,13 @@ transition: all .2s;
   line-height: 1;
 }
 
+
+
+/* a little something: 灰色で主張しすぎない */
+.hero .button.values-question { background: #ececec; color: #333333; }
+.hero .button.values-question:hover { background: #e2e2e2; }
+.values-question .values-line { font-weight: 500; }
+.values-question .button-arrow { color: #666666; }
 
 #headerBrandMark { transform-origin: center; will-change: transform; }
 #headerBrandMark { position: relative; z-index: 2; }
@@ -373,6 +380,15 @@ padding: 2px 1px;
 .omikuji-contact { display: inline-block; margin-top: 6px; padding-bottom: 1px; border-bottom: 1px solid #bbbbbb; color: var(--ink); font-weight: 600; cursor: pointer; }
 .omikuji-contact:hover { border-bottom-color: var(--ink); }
 
+
+/* 小さな気持ち: 四角を小さく、ボタンは灰色 */
+.omikuji-paper { min-height: 52px; padding: 10px 14px; }
+.omikuji-message { font-size: 13.5px; font-weight: 500; line-height: 1.65; }
+.omikuji-button { min-width: 180px; margin-top: 12px; padding: 9px 18px; border-color: transparent; background: #ececec; color: #333333; font-weight: 500; }
+.omikuji-button:hover { background: #e2e2e2; color: #333333; }
+.omikuji-note { margin: 8px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+.omikuji-note-above { margin: 10px 0 -4px; }
+
 /* Footer */
 .site-footer {
 background: white;
@@ -458,10 +474,8 @@ PAGE 1: ABOUT (初期表示)
 <p class="eyebrow"><span class="eyebrow-line"></span> A PLACE TO THINK ABOUT SCHOOL <span class="eyebrow-line"></span></p>
 <h1>common</h1>
 <p class="hero-lead"><span class="ln">伝え合い、学び、考えを深める。</span><span class="ln">commonは、これからの学校を一緒につくるための自由でゆるやかなプラットフォームです。</span></p>
-<button class="button button-dark values-question" onclick="switchPage('values')" aria-label="our values and small feeling">
-<span class="values-line">our values</span>
-<span class="plus-line" aria-hidden="true">+</span>
-<span class="question-line">small feeling</span>
+<button class="button button-dark values-question" onclick="switchPage('values')" aria-label="a little something">
+<span class="values-line">a little something</span>
 <span class="button-arrow" aria-hidden="true">↗</span>
 </button>
 </div>
@@ -583,9 +597,10 @@ PAGE 2: VALUES (旧：ACTIVITIESの位置)
 <h2 id="omikujiTitle">今日の小さな気持ち</h2>
 <p class="omikuji-lead">占いではありません。少しだけ考えるきっかけです。</p>
 <div class="omikuji-paper" aria-live="polite">
-<p class="omikuji-message" id="omikujiMessage">ボタンを押すと、言葉がひとつ出ます。</p>
+<p class="omikuji-message" id="omikujiMessage">誰かの一言に傷ついたことはありませんか。</p>
 </div>
 <button class="omikuji-button" id="omikujiButton" type="button">ひとつ引いてみる</button>
+<p class="omikuji-note">ボタンを押すと、言葉がひとつ出ます。</p>
 <p class="omikuji-after">思い当たることがあれば、話しに来てください。<br><strong>聞くだけでも大丈夫です。</strong><br><a class="omikuji-contact" onclick="switchPage('contact')">お問い合わせはこちら →</a></p>
 </div>
 </section>
