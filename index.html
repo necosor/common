@@ -375,7 +375,7 @@ padding: 2px 1px;
 .omikuji-button { min-width: 220px; margin-top: 16px; padding: 11px 20px; border: 1px solid var(--ink); border-radius: 8px; background: #ffffff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
 .omikuji-button:hover { background: var(--ink); color: #ffffff; }
 .omikuji-button:active { transform: translateY(1px); }
-.omikuji-after { margin-top: 20px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+.omikuji-after { margin-top: 48px; color: var(--muted); font-size: 13px; line-height: 1.9; }
 .omikuji-after strong { color: var(--ink); }
 .omikuji-contact { display: inline-block; margin-top: 6px; padding-bottom: 1px; border-bottom: 1px solid #bbbbbb; color: var(--ink); font-weight: 600; cursor: pointer; }
 .omikuji-contact:hover { border-bottom-color: var(--ink); }
@@ -593,15 +593,14 @@ PAGE 2: VALUES (旧：ACTIVITIESの位置)
 <section class="omikuji" aria-labelledby="omikujiTitle">
 <div class="omikuji-inner">
 <div class="omikuji-mark" aria-hidden="true"><svg viewBox="0 0 58 58" focusable="false"><path d="M39.5 19.2 A14.5 14.5 0 1 0 39.5 38.8" fill="none" stroke="#ffffff" stroke-width="7"/></svg></div>
-<div class="section-kicker">A SMALL QUESTION</div>
 <h2 id="omikujiTitle">今日の小さな気持ち</h2>
 <p class="omikuji-lead">占いではありません。少しだけ考えるきっかけです。</p>
 <div class="omikuji-paper" aria-live="polite">
-<p class="omikuji-message" id="omikujiMessage">誰かの一言に傷ついたことはありませんか。</p>
+<p class="omikuji-message" id="omikujiMessage">答えを出さずに帰っても大丈夫です。</p>
 </div>
 <button class="omikuji-button" id="omikujiButton" type="button">ひとつ引いてみる</button>
-<p class="omikuji-note">ボタンを押すと、言葉がひとつ出ます。</p>
-<p class="omikuji-after">思い当たることがあれば、話しに来てください。<br><strong>聞くだけでも大丈夫です。</strong><br><a class="omikuji-contact" onclick="switchPage('contact')">お問い合わせはこちら →</a></p>
+<p class="omikuji-note">ボタンを押すと言葉が出ます。</p>
+<p class="omikuji-after">思い当たることがあれば、話しに来てください。聞くだけでも大丈夫です。<br><a class="omikuji-contact" onclick="switchPage('contact')">お問い合わせはこちら →</a></p>
 </div>
 </section>
 </div>
@@ -768,7 +767,7 @@ const omikujiMessages = [
   '会議で、言いかけたまま終わったことはありませんか。',
   '「昔からそうだから」で止まっていることはありませんか。',
   '誰かの小さな工夫に、助けられたことはありませんか。',
-  '今日は、答えを出さずに帰っても大丈夫です。',
+  '答えを出さずに帰っても大丈夫です。',
   '本当は、もう少しゆっくり話したかったことはありませんか。',
   '誰かの一言に傷ついたことはありませんか。',
   '忙しさの中で、置き忘れていることはありませんか。',
