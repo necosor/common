@@ -781,23 +781,19 @@ contactForm.addEventListener("submit", async function(event) {
 
 // 小さな違和感おみくじ
 const omikujiMessages = [
-  '会議で、言いかけたまま終わったことはありませんか。',
-  '「昔からそうだったから」というだけで、続けていることはありませんか。',
-  '誰かの小さな言葉や工夫に、助けられたことはありませんか。',
-  '答えを出さずに帰っても大丈夫です。',
-  '本当は、もう少しゆっくり話したかったことはありませんか。',
-  '誰かの一言に深く傷ついたことはありませんか。',
-  '忙しさの中で、置き忘れていることはありませんか。',
-  '「仕方ない」と言いながら、諦めていることはありませんか。',
-  '誰かと話したら、軽くなりそうなことはありませんか。',
-  '言えなかった「ありがとう」はありませんか。',
-  'あなたの違和感は、学校をよくする入口かもしれません。',
-  '誰のための仕事、何のための仕事と思うことはありませんか。',
-  '「やってられませんね」と思ったことはありませんか。',
-  '子どもに「どうしてですか？」と聞かれて、答えに困ったことはありませんか。',
-  '頑張る人ほど損をする仕組みだな、と思ったことはありませんか。',
-  '家に帰って、ぬいぐるみに愚痴をこぼしたことはありませんか。',
-  '「こうすればいいのに」と強く思うことはありませんか。'
+  "会議で、言いかけたまま終わったことはある。",
+  "「昔からそうだったから」というだけで、続けていることがある。",
+  "誰かの小さな言葉や工夫に、助けられたことはありませんか。",
+  "本当は、ゆっくり話したかったことがある。",
+  "宝くじを300枚以上買ったことがある。",
+  "「仕方ない」と言いながら、諦めていることがある。",
+  "今日、言えなかった「ありがとう」がある。",
+  "誰のための仕事、何のための仕事と思うことがある。",
+  "「やってられない」と思ったことはある。",
+  "子どもに「どうしてですか？」と聞かれて、答えに困ったことはある。",
+  "「頑張る人ほど損をする仕組みだな」と思うことがある。",
+  "家に帰って、ぬいぐるみに愚痴をこぼしたことがある。",
+  "「こうすればいいのに」と強く思うことがある。"
 ];
 const omikujiReel = document.getElementById('omikujiReel');
 const omikujiButton = document.getElementById('omikujiButton');
@@ -820,12 +816,13 @@ function refillOmikujiQueue() {
 refillOmikujiQueue();
 let omikujiCurrent = '';
 let omikujiSpinning = false;
+let omikujiFinished = false;
 omikujiButton.addEventListener('click', function() {
-  if (omikujiSpinning) return;
+  if (omikujiSpinning || omikujiFinished) return;
   omikujiSpinning = true;
-  if (omikujiQueue.length === 0) refillOmikujiQueue();
-  omikujiIndex = omikujiQueue.pop();
-  const finalMessage = omikujiMessages[omikujiIndex];
+  const finalMessage = omikujiQueue.length > 0
+    ? omikujiMessages[omikujiQueue.pop()]
+    : 'これで終わりです。';
   const items = [finalMessage];
   for (let k = 0; k < 30; k++) {
     items.push(omikujiMessages[Math.floor(Math.random() * omikujiMessages.length)]);
@@ -843,8 +840,15 @@ omikujiButton.addEventListener('click', function() {
   omikujiReel.style.transform = 'translateY(0)';
   setTimeout(function() {
     omikujiCurrent = finalMessage;
-    omikujiButton.textContent = 'もうひとつ引いてみる';
     omikujiSpinning = false;
+    if (finalMessage === 'これで終わりです。') {
+      omikujiFinished = true;
+      omikujiButton.disabled = true;
+      omikujiButton.style.opacity = '.55';
+      omikujiButton.style.cursor = 'default';
+    } else {
+      omikujiButton.textContent = 'もうひとつ引いてみる';
+    }
   }, duration + 40);
 });
 </script>
