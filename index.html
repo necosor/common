@@ -419,6 +419,7 @@ font-size: 12px;
 .activity-item { grid-template-columns: 35px 1fr; }
 .site-footer { flex-direction: column; align-items: flex-start; }
 }
+.hero h1{will-change:transform}
 .hero-n{display:inline-block;position:relative;z-index:2;transform-origin:50% 55%;will-change:transform}
 
 
@@ -457,7 +458,7 @@ PAGE 1: ABOUT (初期表示)
 <section class="hero">
 <div class="hero-copy">
 <p class="eyebrow"><span class="eyebrow-line"></span> A PLACE TO THINK ABOUT SCHOOL <span class="eyebrow-line"></span></p>
-<h1>common</h1>
+<h1 id="heroTitle">common</h1>
 <p class="hero-lead"><span class="ln">伝え合い、学び、考えを深める。</span><span class="ln">commonは、これからの学校を一緒につくるための自由でゆるやかなプラットフォームです。</span></p>
 <button class="button button-dark values-question" onclick="switchPage('values')" aria-label="a little something">
 <span class="values-line">a little something</span>
@@ -649,6 +650,7 @@ if (window.innerWidth > 768) closeMenu();
 
 let currentPageName = 'about';
 let logoRollAnimation = null;
+let heroTitleAnimation = null;
 function rollHeaderLogo() {
   const mark = document.getElementById('headerBrandMark');
   if (!mark || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -660,6 +662,19 @@ function rollHeaderLogo() {
   const turns = Math.max(1, Math.round(startX / (2 * Math.PI * radius)));
   const rotation = turns * 360;
   const duration = Math.min(2354, Math.max(1668, startX * 5.1));
+  const heroTitle = document.getElementById('heroTitle');
+  if (heroTitle) {
+    if (heroTitleAnimation) heroTitleAnimation.cancel();
+    heroTitleAnimation = heroTitle.animate([
+      { transform: 'translateX(' + window.innerWidth + 'px)' },
+      { transform: 'translateX(0)' }
+    ], {
+      duration: duration * 0.65,
+      delay: 700 + duration * 0.35,
+      easing: 'linear',
+      fill: 'both'
+    });
+  }
   logoRollAnimation = mark.animate([
     { transform: `translate(${startX}px, ${startY}px) rotate(0deg)` },
     { transform: 'translate(0, 0) rotate(-' + rotation + 'deg)' }
